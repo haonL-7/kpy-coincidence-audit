@@ -10,7 +10,7 @@ Using a published map of 88 lysine pyruvylation sites across 63 proteins, the ar
 
     README.md   this file
     VERIFY.md   the command and the expected output behind each reported number
-    tools/      one script per entry point
+    tools/      the script behind each reported number
     data/       the inputs those scripts read
     artifacts/  coding sheets, agreement statistics, signed adjudication log,
                 sampling frame, derived tables
@@ -32,7 +32,7 @@ Scripts that re-extract from a raw snapshot check that it is complete before wri
 
 ## Inputs that are not redistributed
 
-CPLM 4.0 per-modification tables and the AlphaFold models are large and their terms differ from this repository's licence, so they are fetched rather than shipped. `tools/fetch_uniprot.py`, `tools/fetch_af.py` and the CPLM download page recreate them under `data/`. The UniProt snapshot the analysis used is small enough to be included, and it is.
+CPLM 4.0 per-modification tables and the AlphaFold models are large and their terms differ from this repository's licence, so they are fetched rather than shipped. `tools/fetch_uniprot.py`, `tools/fetch_af.py` and the CPLM download page recreate them under `data/`. The UniProt snapshot the analysis used (63 records, 0.7 MB) is included under `data/uniprot/`; UniProt records are CC BY 4.0.
 
 ## Citing
 

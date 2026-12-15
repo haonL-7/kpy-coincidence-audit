@@ -1,8 +1,7 @@
 # Verifying that the archived code reproduces the manuscript
 
-Run these checks against a **fresh download** of the archive, not against a
-working copy. The point is to confirm that what a reader gets from the DOI is
-enough to regenerate the reported numbers.
+Unpack a fresh download of the archive and run the commands below from its root.
+Each line names the command and the output the manuscript reports.
 
 ## 1. Get the archive
 
@@ -17,10 +16,10 @@ Expected top level: `tools/`, `data/`, `figs/`, `README.md`, `CITATION.cff`,
 
 ## 2. Check what is and is not in the archive
 
-`data/` holds **derived** tables only — `kpy_sites.csv`, `rsa_table.csv`,
-`uniprot_lysines.csv`, `audit_table.csv` and the result JSONs. The primary
-databases (CPLM 4.0, AlphaFold models, UniProt records) are deliberately not
-redistributed; nothing below needs them.
+`data/` holds derived tables (`kpy_sites.csv`, `rsa_table.csv`, `uniprot_lysines.csv`,
+`audit_table.csv`, the result JSONs) and the 63 UniProt records used as the evidence
+snapshot (`data/uniprot/`). CPLM 4.0 per-modification tables and AlphaFold models are
+not redistributed; no command below needs them.
 
     ls data tools
 
@@ -32,7 +31,7 @@ redistributed; nothing below needs them.
 Python 3.12, numpy, pandas, matplotlib, pillow. No network access is required
 for the checks below.
 
-## 4. Five checks against numbers in the manuscript
+## 4. Ten checks against numbers in the manuscript
 
 Every figure in the manuscript that a reader can recompute, the command that
 produces it, and the value the manuscript states. Run each from the archive root.
@@ -77,7 +76,7 @@ An archive is usable when all four hold:
 1. every script referenced in the Methods is present;
 2. each runs to completion without network access;
 3. its output matches the number printed in the manuscript;
-4. the figures can be regenerated — `python tools/make_fig1.py` and the rest
+4. the figures can be regenerated: `python tools/make_fig1.py` and the rest
    write into `figs/` and `figs/submission/`.
 
 If a number moved between versions, the version that reproduces it is the one to
@@ -87,18 +86,18 @@ cite, and the Methods should name that version explicitly.
 
 | Item | v1.1 | v1.2.1 | v1.3 |
 |---|---|---|
-| `tools/exact_ci.py` — exact conditional OR and interval | yes | yes |
-| `tools/leave_one_out.py` — nine modifications, one estimator | yes | yes |
-| `tools/power_sim.py` — power at OR 2.60, and the 2x / 4x projection | yes | yes |
-| `tools/power_scale.py` — power at 3.0, 5.19, 8.0 and 10.25 | **no** | yes |
-| `tools/table_s1.py` — generator for Table S1 | **no** | yes |
-| `tools/kpydata.py` — portable data loader | **no** | **no** | yes |
-| `data/cplm_sites.tsv.gz` — 66,790 sites, so the archive runs without the 233 MB raw download | **no** | **no** | yes |
-| `verify.py` — cross-platform check runner | **no** | **no** | yes |
-| `tools/check_sections.py` — Results 2-4 numbers | **no** | **no** | yes |
-| `data/protein_lysines.csv` — 63 proteins with total and catalogued lysines | **no** | **no** | yes |
-| `artifacts/` — coding sheets for the literature check behind Table S3, with the sampling frame | **no** | **no** | yes |
-| `VERIFY.md` — this file | **no** | yes | yes |
+| `tools/exact_ci.py`: exact conditional OR and interval | yes | yes |
+| `tools/leave_one_out.py`: nine modifications, one estimator | yes | yes |
+| `tools/power_sim.py`: power at OR 2.60, and the 2x / 4x projection | yes | yes |
+| `tools/power_scale.py`: power at 3.0, 5.19, 8.0 and 10.25 | **no** | yes |
+| `tools/table_s1.py`: generator for Table S1 | **no** | yes |
+| `tools/kpydata.py`: portable data loader | **no** | **no** | yes |
+| `data/cplm_sites.tsv.gz`: 66,790 sites, so the archive runs without the 233 MB raw download | **no** | **no** | yes |
+| `verify.py`: cross-platform check runner | **no** | **no** | yes |
+| `tools/check_sections.py`: Results 2-4 numbers | **no** | **no** | yes |
+| `data/protein_lysines.csv`: 63 proteins with total and catalogued lysines | **no** | **no** | yes |
+| `artifacts/`: coding sheets for the literature check behind Table S3, with the sampling frame | **no** | **no** | yes |
+| `VERIFY.md`: this file | **no** | yes | yes |
 
 Cite the version that contains what you are checking. The five power values in
 Results 5 and every row of Table S1 need v1.2; the odds ratio and its exact
