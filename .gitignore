@@ -52,3 +52,4 @@ pdf_text/
 _tmp_pmc.xml
 history/
 figs/legacy/
+*.v1bak
