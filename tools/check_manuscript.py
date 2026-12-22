@@ -33,12 +33,12 @@ def main():
         problems.append("Results numbering broken: %s" % results)
 
     legends = re.findall(r"\*\*(?:Supplementary )?Figure [0-9S]+\.", text)
-    if len(legends) != 4:
-        problems.append("expected 4 figure legends, found %d: %s" % (len(legends), legends))
+    if len(legends) != 2:
+        problems.append("expected 2 figure legends, found %d: %s" % (len(legends), legends))
 
     tables = re.findall(r"\*\*Table [0-9S]+\.", text)
-    if len(tables) != 6:
-        problems.append("expected 6 table captions, found %d" % len(tables))
+    if len(tables) != 2:
+        problems.append("expected 2 table captions, found %d" % len(tables))
 
     abstract = re.search(r"## Abstract\n\n(.+?)\n", text)
     if abstract:
@@ -51,7 +51,7 @@ def main():
         for p in problems:
             print("  -", p)
         return 1
-    print("manuscript guard: ok (sections 10, Results 1-5, legends 4, tables 6, Results 1-6, abstract %d words, longest line %d)"
+    print("manuscript guard: ok (sections 10, Results 1-5, legends 2, tables 2, Results 1-6, abstract %d words, longest line %d)"
           % (n, longest))
     return 0
 

@@ -2,7 +2,7 @@
 import sys, os, re
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 from docx import Document
-from docx.shared import Pt, Inches
+from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
@@ -25,13 +25,22 @@ s.top_margin = s.bottom_margin = Inches(1); s.left_margin = s.right_margin = Inc
 n = doc.styles["Normal"]; n.font.name = "Times New Roman"; n.font.size = Pt(12)
 n.paragraph_format.line_spacing = 2.0; n.paragraph_format.space_after = Pt(0)
 
-def add_runs(p, text):
+CITE = re.compile(r"\[(\d+(?:[,\-–]\d+)*)\]")
+
+def add_runs(p, text, cite=True):
     for part in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*)", text):
         if not part: continue
         if part.startswith("**") and part.endswith("**"):
             r = p.add_run(part[2:-2]); r.bold = True
         elif part.startswith("*") and part.endswith("*") and len(part) > 2:
             r = p.add_run(part[1:-1]); r.italic = True
+        elif cite and CITE.search(part):
+            pos = 0
+            for m in CITE.finditer(part):
+                if m.start() > pos: p.add_run(part[pos:m.start()])
+                r = p.add_run(m.group(1).replace("-", "–")); r.font.superscript = True
+                pos = m.end()
+            if pos < len(part): p.add_run(part[pos:])
         else:
             p.add_run(part)
 
@@ -82,18 +91,18 @@ for line in md:
             continue
     if not t.strip() or t.startswith(">"): continue
     if t.startswith("## "):
-        h = doc.add_paragraph(); r = h.add_run(t[3:].strip()); r.bold = True
-        r.font.name = "Times New Roman"; r.font.size = Pt(13)
+        h = doc.add_paragraph(style="Heading 1"); r = h.add_run(t[3:].strip()); r.bold = True
+        r.font.name = "Times New Roman"; r.font.size = Pt(13); r.font.color.rgb = RGBColor(0,0,0)
         h.paragraph_format.space_before = Pt(12); h.paragraph_format.space_after = Pt(6)
         h.paragraph_format.line_spacing = 1.0
         continue
     if t.startswith("### "):
-        h = doc.add_paragraph(); r = h.add_run(t[4:].strip()); r.bold = True
-        r.font.name = "Times New Roman"; r.font.size = Pt(12)
+        h = doc.add_paragraph(style="Heading 2"); r = h.add_run(t[4:].strip()); r.bold = True
+        r.font.name = "Times New Roman"; r.font.size = Pt(12); r.font.color.rgb = RGBColor(0,0,0)
         h.paragraph_format.space_before = Pt(10); h.paragraph_format.space_after = Pt(4)
         h.paragraph_format.line_spacing = 1.0
         continue
-    par = doc.add_paragraph(); add_runs(par, t.strip())
+    par = doc.add_paragraph(); add_runs(par, t.strip(), cite=not bool(re.match(r"^\[\d+\]\s", t.strip())))
 
 flush_table()
 

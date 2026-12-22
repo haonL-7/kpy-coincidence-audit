@@ -46,12 +46,27 @@ cH=(len([s for s in kpy_h if s in site_mods]),len(kpy_h))
 cN=(len([s for s in kpy_nh if s in site_mods]),len(kpy_nh))
 cA=(cH[0]+cN[0], cH[1]+cN[1])
 
+from collections import defaultdict
+_q = defaultdict(int)
+for _s in ks:
+    if _s in site_mods: _q[_s[0]] += 1
+_cn = defaultdict(int); _cm = defaultdict(int)
+for (_a, _p) in site_mods:
+    if _a in _q:
+        _cn[_a] += 1
+        if len(site_mods[(_a, _p)]) >= 2: _cm[_a] += 1
+def exp_D(accs):
+    return sum(_q[a] * _cm[a] / _cn[a] for a in _q if a in accs)
+EXP_H = exp_D(hist_acc); EXP_N = exp_D(set(_q) - hist_acc); EXP_ALL = EXP_H + EXP_N
+print("D expectations: histone %.4f/10 = %.2f%%, non-histone %.4f/13 = %.2f%%, overall %.4f/23 = %.2f%%" % (
+    EXP_H, 100*EXP_H/10, EXP_N, 100*EXP_N/13, EXP_ALL, 100*EXP_ALL/23))
+
 rows=[("A  overall",*mA,14754/66790,"1.1×10$^{-5}$",""),
       ("B  histone",*mH,371/756,"0.0089",""),
       ("B  non-histone",*mN,14383/66034,"0.044",""),
-      ("D  histone",*mH,8.0/10,"0.351",""),
-      ("D  non-histone",*mN,4.8/13,"0.293",""),
-      ("D  overall",*mA,12.8404/23,"0.224","2.60 (0.60–10.25)")]
+      ("D  histone",*mH,EXP_H/10,"0.351",""),
+      ("D  non-histone",*mN,EXP_N/13,"0.293",""),
+      ("D  overall",*mA,EXP_ALL/23,"0.224","2.60 (0.60–10.25)")]
 
 fig=plt.figure(figsize=(7.2,4.45))
 ax0=fig.add_axes([0.02,0.775,0.96,0.215])
@@ -135,8 +150,8 @@ axd.set_yticks(ysc); axd.set_yticklabels([c[0] for c in cov],fontsize=6.6)
 axd.set_xlim(0,100); axd.set_xticks([0,25,50,75,100]); axd.set_ylim(-0.7,2.9)
 axd.set_xlabel("Kpy sites catalogued at all (%)")
 axd.set_title("c   Within-protein coverage",loc="left")
-axd.axvline(23.9,color=RED,ls=(0,(3,2)),lw=0.7,zorder=0)
-axd.text(25.0,2.62,"expected 23.9%",ha="left",fontsize=6.0,color=RED,va="bottom")
+
+axd.text(24.6,2.28,"expected 23.9%",ha="left",fontsize=6.0,color=RED,va="bottom")
 pass
 
 fig.savefig(os.path.join(OUT,"Fig1_reference_sets.png"),dpi=300)
