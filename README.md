@@ -34,6 +34,14 @@ Scripts that re-extract from a raw snapshot check that it is complete before wri
 
 CPLM 4.0 per-modification tables and the AlphaFold models are large and their terms differ from this repository's licence, so they are fetched rather than shipped. `tools/fetch_uniprot.py`, `tools/fetch_af.py` and the CPLM download page recreate them under `data/`. The UniProt snapshot the analysis used (63 records, 0.7 MB) is included under `data/uniprot/`; UniProt records are CC BY 4.0.
 
+## Appendix (not part of the manuscript): porcine multi-acylation
+
+`appendix_pig_preanalysis/` applies the same reference-set logic to a published porcine
+multi-acylation dataset (iMetaOmics 2026; 3: e70151, Table S2; PRIDE PXD060645). It is an
+appendix for the thesis, not part of the manuscript. It reports that the leave-one-out
+Mantel-Haenszel ORs remain above 1 while the excess over the protein-conditional expectation
+shrinks by 53-69%, that only 8/12,816 multi-acylated sites become multi-modified only after
+merging conditions, and that 57.7% of acyl rows have no value in any of the eight conditions.
 ## Citing
 
 Cite the archived release, not the repository alone: `CITATION.cff` carries the title, the three authors and the concept DOI. The version DOI for the release you used is printed on its Zenodo record.

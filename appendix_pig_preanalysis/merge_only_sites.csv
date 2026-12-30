@@ -1,0 +1,9 @@
+site,protein,types,conditions
+A0A287AMA4_K_46,A0A287AMA4,Cr+Sc,Lym_0d:Sc ; Lym_4d:Cr ; Ton_0d:Sc ; Ton_1d:Cr ; Ton_4d:Sc ; Ton_7d:Sc
+A0A480KXA1_K_280,A0A480KXA1,Ac+Cr,Lym_1d:Cr ; Ton_4d:Ac
+A0A480KXA1_K_341,A0A480KXA1,Cr+Sc,Lym_1d:Cr ; Lym_4d:Sc ; Ton_0d:Cr ; Ton_4d:Cr
+A0A5G2QI29_K_400,A0A5G2QI29,Cr+Sc,Lym_0d:Sc ; Lym_4d:Sc ; Lym_7d:Sc ; Ton_0d:Cr ; Ton_1d:Cr ; Ton_4d:Cr ; Ton_7d:Cr
+A0A5G2R0V1_K_355,A0A5G2R0V1,Ac+Cr,Lym_1d:Ac ; Ton_1d:Cr
+A0A8W4F8D3_K_773,A0A8W4F8D3,Ac+Cr,Lym_7d:Cr ; Ton_4d:Ac ; Ton_7d:Ac
+F1SQW0_K_48,F1SQW0,La+Sc,Lym_0d:La ; Lym_1d:La ; Ton_0d:Sc ; Ton_4d:Sc ; Ton_7d:La
+Q95342_K_171,Q95342,Ac+Cr,Lym_0d:Cr ; Lym_1d:Ac ; Lym_4d:Ac ; Lym_7d:Ac ; Ton_0d:Ac ; Ton_1d:Ac ; Ton_4d:Ac ; Ton_7d:Ac
